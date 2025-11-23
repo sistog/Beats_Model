@@ -79,11 +79,11 @@ class BEATsTransferLearningModel(pl.LightningModule):
         """Forward pass. Return x"""
 
         # Get the representation
-        with torch.no_grad():
-            if padding_mask != None:
-                x, _ = self.beats.extract_features(x, padding_mask)
-            else:
-                x, _ = self.beats.extract_features(x)
+        # with torch.no_grad():
+        if padding_mask != None:
+            x, _ = self.beats.extract_features(x, padding_mask)
+        else:
+            x, _ = self.beats.extract_features(x)
 
         # Get the logits
         x = self.fc(x)
